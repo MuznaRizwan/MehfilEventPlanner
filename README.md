@@ -1,2 +1,9 @@
 # MehfilEventPlanner
-A Unity-based wedding planning simulation game for Mehfil Event Planners, featuring sample venues, wedding packages, budget management, and guest capacity planning. Developed as part of Ezitech's Game Development Internship.
+A Unity-based wedding budget and venue planner simulation game built for Ezitech software house game development internship. 
+Core gameplay:
+Browse different venues
+compare different venue prices and guest capacities
+explore different wedding packages
+plan within a specified budget
+view planning results and scores
+save and reload the players best wedding plans
