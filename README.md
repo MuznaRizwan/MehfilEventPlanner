@@ -7,3 +7,40 @@ explore different wedding packages
 plan within a specified budget
 view planning results and scores
 save and reload the players best wedding plans
+
+To add a venue run:
+python Scripts/add_venue.py
+
+follow the prompts similar to one below:
+
+========== ADD NEW VENUE ==========
+Venue name: Wedding Bells
+Guest capacity: 450
+
+--- Package Details ---
+Package name: Shaadi
+
+Enter other facilities (type 'done' when finished):
+> done
+
+Hall cost: 450000
+
+Enter hall facilities (type 'done' when finished):
+> done
+
+Catering cost per guest: 2500
+
+Enter catering facilities (type 'done' when finished):
+> done
+
+Decor cost: 50000
+
+Enter decor facilities (type 'done' when finished):
+> done
+
+Music cost: 35000
+
+Enter music facilities (type 'done' when finished):
+> done
+
+Venue successfully added to venue.json!
