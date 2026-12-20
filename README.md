@@ -8,7 +8,7 @@ plan within a specified budget
 view planning results and scores
 save and reload the players best wedding plans
 
-To add a venue run:
+To generate 5 samples venues data and save in venues.json:
 python Scripts/add_venue.py
 
 follow similar to one below:
@@ -45,4 +45,4 @@ Enter music facilities (type 'done' when finished):
 
 Venue successfully added to venue.json!
 
-![Venue Planner Screenshot](Screenshots/MehfilPlannerScreenshot.png)
+![Venue Planner Screenshot](https://raw.githubusercontent.com/MuznaRizwan/MehfilEventPlanner/49c1d62a78e2889065f5581ae245b6a655803102/Screenshots/MehfilPlannerScreenshot.png)
