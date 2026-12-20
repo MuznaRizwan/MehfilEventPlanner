@@ -1,0 +1,33 @@
+#venue-card {
+    background-color: rgb(255, 255, 255);
+    padding: 18px;
+    margin: 8px;
+    border-radius: 12px;
+    border-left-width: 5px;
+    border-left-color: rgb(150, 95, 103);
+    min-height: 140px;
+}
+
+#venue-name {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(91, 48, 55);
+    margin-bottom: 10px;
+}
+
+#venue-capacity,
+#venue-cost {
+    font-size: 14px;
+    color: rgb(100, 90, 85);
+    margin-bottom: 7px;
+}
+
+#select-button {
+    background-color: rgb(126, 75, 83);
+    color: white;
+    border-radius: 6px;
+    margin-top: 8px;
+    height: 34px;
+    width: 145px;
+    align-self: flex-start;
+}

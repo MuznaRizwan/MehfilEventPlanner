@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/VenuePlanner.uss?fileID=7433441132597879392&amp;guid=eda4f0934e85f9240bfab6e57e949777&amp;type=3#VenuePlanner"/>
+    <ui:VisualElement name="main-container" style="flex-grow: 1;">
+    <ui:VisualElement name="header">
+        <ui:Label text="MEHFIL EVENT PLANNER" name="title"/>
+        <ui:Label text="Plan your perfect wedding" name="subtitle"/>
+    </ui:VisualElement>
+        <ui:Label text="CHOOSE YOUR VENUE" name="section-heading"/>
+        <ui:Label text="Explore our available wedding venues and find the perfect place for your special day." name="section-description"/>
+        <ui:ListView name="venue-list" fixed-item-height="150" item-template="project://database/Assets/UI/VenueCard.uxml?fileID=9197481963319205126&amp;guid=2eece81503c222640af29b9569927a21&amp;type=3#VenueCard" binding-source-selection-mode="AutoAssign" selection-type="None"/>
+    </ui:VisualElement>
+</ui:UXML>

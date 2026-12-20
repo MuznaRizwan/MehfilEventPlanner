@@ -1,0 +1,132 @@
+[
+    {
+        "name": "Royal Pearl Banquet",
+        "capacity": 500,
+        "packages": [
+            {
+                "name": "Royal Package",
+                "other-facilities": ["Bridal room", "Valet parking", "VIP seating"],
+                "hall": {
+                    "cost": 350000.0,
+                    "facilities": ["Air-conditioned hall", "Premium seating", "Spacious stage"]
+                },
+                "catering": {
+                    "cost": 2200.0,
+                    "facilities": ["Per-person pricing", "4-course menu", "Live BBQ", "Dessert counter"]
+                },
+                "decor": {
+                    "cost": 85000.0,
+                    "facilities": ["Premium floral stage", "Table centerpieces", "Entrance decoration", "LED lighting"]
+                },
+                "music": {
+                    "cost": 35000.0,
+                    "facilities": ["Professional DJ", "Sound system", "Wireless microphones", "Dance floor"]
+                }
+            }
+        ]
+    },
+    {
+        "name": "The Grand Marquee",
+        "capacity": 800,
+        "packages": [
+            {
+                "name": "Grand Celebration Package",
+                "other-facilities": ["Large parking area", "Bridal suite", "VIP lounge"],
+                "hall": {
+                    "cost": 500000.0,
+                    "facilities": ["Climate-controlled marquee", "Premium seating", "Large event stage"]
+                },
+                "catering": {
+                    "cost": 2800.0,
+                    "facilities": ["Per-person pricing", "5-course menu", "Live food stations", "Premium desserts"]
+                },
+                "decor": {
+                    "cost": 130000.0,
+                    "facilities": ["Luxury floral decoration", "LED stage backdrop", "Crystal chandeliers", "Themed entrance"]
+                },
+                "music": {
+                    "cost": 50000.0,
+                    "facilities": ["Professional DJ", "Premium sound system", "Live music option", "Dance floor"]
+                }
+            }
+        ]
+    },
+    {
+        "name": "Pearl Garden Banquet",
+        "capacity": 300,
+        "packages": [
+            {
+                "name": "Garden Celebration Package",
+                "other-facilities": ["Photography corner", "Garden seating", "Parking"],
+                "hall": {
+                    "cost": 220000.0,
+                    "facilities": ["Garden-themed venue", "Air-conditioned indoor area", "Guest seating"]
+                },
+                "catering": {
+                    "cost": 1600.0,
+                    "facilities": ["Per-person pricing", "3-course menu", "Traditional Pakistani dishes", "Refreshments"]
+                },
+                "decor": {
+                    "cost": 55000.0,
+                    "facilities": ["Floral stage setup", "Fairy lights", "Garden decorations", "Table centerpieces"]
+                },
+                "music": {
+                    "cost": 20000.0,
+                    "facilities": ["Basic sound system", "DJ", "Wireless microphone"]
+                }
+            }
+        ]
+    },
+    {
+        "name": "Crystal Palace Events",
+        "capacity": 600,
+        "packages": [
+            {
+                "name": "Crystal Premium Package",
+                "other-facilities": ["VIP lounge", "Bridal room", "Valet parking"],
+                "hall": {
+                    "cost": 420000.0,
+                    "facilities": ["Luxury banquet hall", "Crystal chandeliers", "Premium seating", "Large stage"]
+                },
+                "catering": {
+                    "cost": 2500.0,
+                    "facilities": ["Per-person pricing", "5-course menu", "Live BBQ", "Premium dessert counter"]
+                },
+                "decor": {
+                    "cost": 110000.0,
+                    "facilities": ["Luxury stage decoration", "Crystal lighting", "Fresh floral arrangements", "Themed entrance"]
+                },
+                "music": {
+                    "cost": 40000.0,
+                    "facilities": ["Professional DJ", "Premium speakers", "LED dance floor", "Wireless microphones"]
+                }
+            }
+        ]
+    },
+    {
+        "name": "Rosewood Community Hall",
+        "capacity": 200,
+        "packages": [
+            {
+                "name": "Elegant Budget Package",
+                "other-facilities": ["Basic parking", "Guest reception area"],
+                "hall": {
+                    "cost": 120000.0,
+                    "facilities": ["Indoor event space", "Basic seating", "Air conditioning"]
+                },
+                "catering": {
+                    "cost": 1200.0,
+                    "facilities": ["Per-person pricing", "2-course menu", "Traditional Pakistani food", "Soft drinks"]
+                },
+                "decor": {
+                    "cost": 30000.0,
+                    "facilities": ["Simple stage setup", "Artificial flowers", "Basic lighting", "Table decoration"]
+                },
+                "music": {
+                    "cost": 12000.0,
+                    "facilities": ["Basic sound system", "DJ", "Microphone"]
+                }
+            }
+        ]
+    }
+]

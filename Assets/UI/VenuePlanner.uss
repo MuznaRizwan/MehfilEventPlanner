@@ -1,0 +1,87 @@
+#main-container {
+    flex-grow: 1;
+    padding-left: 35px;
+    padding-right: 35px;
+    padding-top: 30px;
+    padding-bottom: 25px;
+    background-color: rgb(250, 246, 242);
+}
+
+#header {
+    flex-grow: 0;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+#title {
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(91, 48, 55);
+    margin-bottom: 8px;
+    -unity-text-align: middle-center;
+}
+
+#subtitle {
+    font-size: 16px;
+    color: rgb(125, 105, 100);
+    -unity-text-align: middle-center;
+}
+
+#section-heading {
+    font-size: 23px;
+    -unity-font-style: bold;
+    color: rgb(91, 48, 55);
+    margin-bottom: 8px;
+    align-self: center;
+    -unity-text-align: middle-center;
+}
+
+#section-description {
+    font-size: 14px;
+    color: rgb(125, 105, 100);
+    margin-bottom: 20px;
+    white-space: normal;
+    align-self: center;
+    -unity-text-align: middle-center;
+}
+
+#venue-list {
+    flex-grow: 1;
+    min-height: 400px;
+    background-color: rgb(250, 246, 242);
+    border-width: 0;
+}
+
+/* Elegant slim scrollbar — third reference style */
+
+#venue-list .unity-scroll-view__vertical-scroller {
+    width: 16px;
+    min-width: 16px;
+    background-color: transparent;
+}
+
+#venue-list .unity-scroller__slider {
+    background-color: transparent;
+    border-width: 0;
+}
+
+#venue-list .unity-base-slider__tracker {
+    background-color: transparent;
+    border-width: 0;
+}
+
+#venue-list .unity-base-slider__dragger {
+    width: 7px;
+    min-width: 7px;
+    background-color: rgb(145, 139, 137);
+    border-radius: 8px;
+    align-self: center;
+}
+
+#venue-list .unity-scroller__low-button,
+#venue-list .unity-scroller__high-button {
+    width: 16px;
+    height: 12px;
+    background-color: transparent;
+    border-width: 0;
+}

@@ -1,7 +1,11 @@
 import json
 import os
 
-FILE_NAME = "venue.json"
+FILE_NAME = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "Data",
+    "venues.json"
+)
 
 
 def get_facilities(category):
