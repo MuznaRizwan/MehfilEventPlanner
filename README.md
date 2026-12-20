@@ -11,7 +11,7 @@ save and reload the players best wedding plans
 To add a venue run:
 python Scripts/add_venue.py
 
-follow the prompts similar to one below:
+follow similar to one below:
 
 ========== ADD NEW VENUE ==========
 Venue name: Wedding Bells
@@ -44,3 +44,5 @@ Enter music facilities (type 'done' when finished):
 > done
 
 Venue successfully added to venue.json!
+
+![Venue Planner Screenshot](Screenshots/MehfilPlannerScreenshot.png)
