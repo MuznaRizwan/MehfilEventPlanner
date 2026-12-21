@@ -5,22 +5,35 @@
         "packages": [
             {
                 "name": "Royal Package",
-                "other-facilities": ["Bridal room", "Valet parking", "VIP seating"],
+                "other-facilities": [
+                    "Parking",
+                    "Air Conditioning"
+                ],
                 "hall": {
-                    "cost": 350000.0,
-                    "facilities": ["Air-conditioned hall", "Premium seating", "Spacious stage"]
+                    "cost": 350000,
+                    "facilities": [
+                        "Stage",
+                        "Lighting"
+                    ]
                 },
                 "catering": {
-                    "cost": 2200.0,
-                    "facilities": ["Per-person pricing", "4-course menu", "Live BBQ", "Dessert counter"]
+                    "cost": 2200,
+                    "facilities": [
+                        "Buffet",
+                        "Desserts"
+                    ]
                 },
                 "decor": {
-                    "cost": 85000.0,
-                    "facilities": ["Premium floral stage", "Table centerpieces", "Entrance decoration", "LED lighting"]
+                    "cost": 85000,
+                    "facilities": [
+                        "Floral Decor"
+                    ]
                 },
                 "music": {
-                    "cost": 35000.0,
-                    "facilities": ["Professional DJ", "Sound system", "Wireless microphones", "Dance floor"]
+                    "cost": 35000,
+                    "facilities": [
+                        "DJ"
+                    ]
                 }
             }
         ]
@@ -30,23 +43,35 @@
         "capacity": 800,
         "packages": [
             {
-                "name": "Grand Celebration Package",
-                "other-facilities": ["Large parking area", "Bridal suite", "VIP lounge"],
+                "name": "Grand Package",
+                "other-facilities": [
+                    "Parking",
+                    "Generator"
+                ],
                 "hall": {
-                    "cost": 500000.0,
-                    "facilities": ["Climate-controlled marquee", "Premium seating", "Large event stage"]
+                    "cost": 500000,
+                    "facilities": [
+                        "Large Stage"
+                    ]
                 },
                 "catering": {
-                    "cost": 2800.0,
-                    "facilities": ["Per-person pricing", "5-course menu", "Live food stations", "Premium desserts"]
+                    "cost": 2800,
+                    "facilities": [
+                        "Buffet",
+                        "Desserts"
+                    ]
                 },
                 "decor": {
-                    "cost": 130000.0,
-                    "facilities": ["Luxury floral decoration", "LED stage backdrop", "Crystal chandeliers", "Themed entrance"]
+                    "cost": 130000,
+                    "facilities": [
+                        "Luxury Decor"
+                    ]
                 },
                 "music": {
-                    "cost": 50000.0,
-                    "facilities": ["Professional DJ", "Premium sound system", "Live music option", "Dance floor"]
+                    "cost": 50000,
+                    "facilities": [
+                        "Live Music"
+                    ]
                 }
             }
         ]
@@ -56,23 +81,34 @@
         "capacity": 300,
         "packages": [
             {
-                "name": "Garden Celebration Package",
-                "other-facilities": ["Photography corner", "Garden seating", "Parking"],
+                "name": "Garden Package",
+                "other-facilities": [
+                    "Parking",
+                    "Garden"
+                ],
                 "hall": {
-                    "cost": 220000.0,
-                    "facilities": ["Garden-themed venue", "Air-conditioned indoor area", "Guest seating"]
+                    "cost": 220000,
+                    "facilities": [
+                        "Indoor Hall"
+                    ]
                 },
                 "catering": {
-                    "cost": 1600.0,
-                    "facilities": ["Per-person pricing", "3-course menu", "Traditional Pakistani dishes", "Refreshments"]
+                    "cost": 1600,
+                    "facilities": [
+                        "Buffet"
+                    ]
                 },
                 "decor": {
-                    "cost": 55000.0,
-                    "facilities": ["Floral stage setup", "Fairy lights", "Garden decorations", "Table centerpieces"]
+                    "cost": 55000,
+                    "facilities": [
+                        "Garden Decor"
+                    ]
                 },
                 "music": {
-                    "cost": 20000.0,
-                    "facilities": ["Basic sound system", "DJ", "Wireless microphone"]
+                    "cost": 20000,
+                    "facilities": [
+                        "Sound System"
+                    ]
                 }
             }
         ]
@@ -82,23 +118,36 @@
         "capacity": 600,
         "packages": [
             {
-                "name": "Crystal Premium Package",
-                "other-facilities": ["VIP lounge", "Bridal room", "Valet parking"],
+                "name": "Crystal Package",
+                "other-facilities": [
+                    "Parking",
+                    "Air Conditioning"
+                ],
                 "hall": {
-                    "cost": 420000.0,
-                    "facilities": ["Luxury banquet hall", "Crystal chandeliers", "Premium seating", "Large stage"]
+                    "cost": 420000,
+                    "facilities": [
+                        "Stage",
+                        "Lighting"
+                    ]
                 },
                 "catering": {
-                    "cost": 2500.0,
-                    "facilities": ["Per-person pricing", "5-course menu", "Live BBQ", "Premium dessert counter"]
+                    "cost": 2500,
+                    "facilities": [
+                        "Buffet",
+                        "Drinks"
+                    ]
                 },
                 "decor": {
-                    "cost": 110000.0,
-                    "facilities": ["Luxury stage decoration", "Crystal lighting", "Fresh floral arrangements", "Themed entrance"]
+                    "cost": 110000,
+                    "facilities": [
+                        "Premium Decor"
+                    ]
                 },
                 "music": {
-                    "cost": 40000.0,
-                    "facilities": ["Professional DJ", "Premium speakers", "LED dance floor", "Wireless microphones"]
+                    "cost": 40000,
+                    "facilities": [
+                        "DJ"
+                    ]
                 }
             }
         ]
@@ -108,23 +157,33 @@
         "capacity": 200,
         "packages": [
             {
-                "name": "Elegant Budget Package",
-                "other-facilities": ["Basic parking", "Guest reception area"],
+                "name": "Rosewood Package",
+                "other-facilities": [
+                    "Parking"
+                ],
                 "hall": {
-                    "cost": 120000.0,
-                    "facilities": ["Indoor event space", "Basic seating", "Air conditioning"]
+                    "cost": 120000,
+                    "facilities": [
+                        "Indoor Hall"
+                    ]
                 },
                 "catering": {
-                    "cost": 1200.0,
-                    "facilities": ["Per-person pricing", "2-course menu", "Traditional Pakistani food", "Soft drinks"]
+                    "cost": 1200,
+                    "facilities": [
+                        "Basic Buffet"
+                    ]
                 },
                 "decor": {
-                    "cost": 30000.0,
-                    "facilities": ["Simple stage setup", "Artificial flowers", "Basic lighting", "Table decoration"]
+                    "cost": 30000,
+                    "facilities": [
+                        "Simple Decor"
+                    ]
                 },
                 "music": {
-                    "cost": 12000.0,
-                    "facilities": ["Basic sound system", "DJ", "Microphone"]
+                    "cost": 12000,
+                    "facilities": [
+                        "Sound System"
+                    ]
                 }
             }
         ]
