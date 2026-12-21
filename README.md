@@ -43,6 +43,6 @@ Music cost: 35000
 Enter music facilities (type 'done' when finished):
 > done
 
-Venue successfully added to venue.json!
+Venue successfully added to venues.json!
 
 ![Venue Planner Screenshot](https://raw.githubusercontent.com/MuznaRizwan/MehfilEventPlanner/49c1d62a78e2889065f5581ae245b6a655803102/Screenshots/MehfilPlannerScreenshot.png)
