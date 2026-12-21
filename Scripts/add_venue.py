@@ -4,7 +4,7 @@ import os
 # Save generated data in the Data folder
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "Data")
-FILE_PATH = os.path.join(DATA_DIR, "venue.json")
+FILE_PATH = os.path.join(DATA_DIR, "venues.json")
 
 # Sample venue and package data
 venues = [
