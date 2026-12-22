@@ -1,105 +1,277 @@
-using UnityEngine;
-using UnityEngine.UIElements;
-using Unity.Properties;
 using System.Collections.Generic;
 using System.Globalization;
+using UnityEngine;
+using UnityEngine.UIElements;
 
+// Connects the UI screens to the plan, the rules and the state machine.
 public class VenueManager : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
+    [SerializeField] private PlanningRules rules = new PlanningRules();
 
-    [System.Serializable]
-    private class VenueListWrapper
-    {
-        public VenueData[] venues;
-    }
+    private readonly PlanningStateMachine stateMachine = new PlanningStateMachine();
+    private readonly Dictionary<PlanningState, VisualElement> screens =
+        new Dictionary<PlanningState, VisualElement>();
 
+    private EventPlan plan = new EventPlan();
+    private List<VenueData> venues;
     private VenueBindingData bindingData;
+
+    private VisualElement root;
+    private ListView venueList;
 
     void Start()
     {
-        LoadVenues();
+        if (uiDocument == null)
+        {
+            Debug.LogError("Assign the UI Document in Inspector!");
+            return;
+        }
+
+        root = uiDocument.rootVisualElement;
+        venueList = root.Q<ListView>("venue-list");
+
+        if (venueList == null)
+        {
+            Debug.LogError("Could not find venue-list! The UI Document should use VenuePlanner.uxml.");
+            return;
+        }
+
+        venues = VenueLoader.Load();
+
+        ConnectScreens();
+        ConnectVenueList();
+        ConnectPlanControls();
+
+        stateMachine.StateChanged += OnStateChanged;
+        OnStateChanged(stateMachine.Current);
     }
 
-    void LoadVenues()
+    // ---------- States ----------
+
+    void ConnectScreens()
     {
-        TextAsset jsonFile = Resources.Load<TextAsset>("venues");
+        screens[PlanningState.Menu] = root.Q("menu-screen");
+        screens[PlanningState.Planning] = root.Q("planning-screen");
+        screens[PlanningState.Result] = root.Q("result-screen");
+        screens[PlanningState.Restart] = root.Q("restart-screen");
 
-        if (jsonFile == null)
+        root.Q<Button>("start-button").clicked += () => stateMachine.TryGoTo(PlanningState.Planning);
+        root.Q<Button>("confirm-button").clicked += () => stateMachine.TryGoTo(PlanningState.Result);
+        root.Q<Button>("restart-button").clicked += () => stateMachine.TryGoTo(PlanningState.Restart);
+        root.Q<Button>("plan-again-button").clicked += () => stateMachine.TryGoTo(PlanningState.Planning);
+        root.Q<Button>("menu-button").clicked += () => stateMachine.TryGoTo(PlanningState.Menu);
+
+        string goal = "Budget: " + Rupees(rules.budget)
+            + "     Guests needed: at least " + rules.minimumGuests;
+        root.Q<Label>("menu-goal").text = goal;
+        root.Q<Label>("restart-goal").text = goal;
+    }
+
+    void OnStateChanged(PlanningState state)
+    {
+        foreach (KeyValuePair<PlanningState, VisualElement> screen in screens)
         {
-            Debug.LogError("venues.json not found!");
-            return;
+            screen.Value.style.display =
+                screen.Key == state ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        string wrappedJson = "{\"venues\":" + jsonFile.text + "}";
+        if (state == PlanningState.Planning)
+            RefreshPlanning();
+        else if (state == PlanningState.Result)
+            ShowResult();
+        else if (state == PlanningState.Restart)
+            plan = new EventPlan();
+    }
 
-        VenueListWrapper wrapper =
-            JsonUtility.FromJson<VenueListWrapper>(wrappedJson);
+    // ---------- Planning screen ----------
 
-        if (wrapper == null || wrapper.venues == null)
-        {
-            Debug.LogError("Could not read venue data!");
-            return;
-        }
-
+    void ConnectVenueList()
+    {
         bindingData = new VenueBindingData();
 
-        foreach (VenueData venue in wrapper.venues)
+        foreach (VenueData venue in venues)
         {
-            float hallCost = 0;
-
-            if (venue.packages != null && venue.packages.Length > 0
-                && venue.packages[0].hall != null)
-            {
-                hallCost = venue.packages[0].hall.cost;
-            }
-
-            VenueCardData card = new VenueCardData
+            bindingData.Venues.Add(new VenueCardData
             {
                 name = venue.name,
                 capacity = "Guest Capacity: " + venue.capacity,
-                hallRental = "Hall Rental: Rs. " +
-                    hallCost.ToString("N0", CultureInfo.InvariantCulture)
-            };
-
-            bindingData.Venues.Add(card);
+                hallRental = "Hall Rental: " + Rupees(venue.MainPackage.hall.cost),
+                facilities = Join(venue.MainPackage.otherFacilities)
+            });
         }
 
-        ConnectListView();
+        venueList.itemsSource = bindingData.Venues;
+
+        // Cards are reused while scrolling, so each button remembers its current row.
+        venueList.makeItem = () =>
+        {
+            VisualElement card = venueList.itemTemplate.Instantiate();
+            Button button = card.Q<Button>("select-button");
+            button.clicked += () =>
+            {
+                plan.SelectVenue(venues[(int)button.userData]);
+                RefreshPlanning();
+            };
+            return card;
+        };
+
+        venueList.bindItem = (element, index) =>
+        {
+            VenueCardData venue = bindingData.Venues[index];
+            bool selected = venues[index] == plan.Venue;
+
+            element.Q<Label>("venue-name").text = venue.name;
+            element.Q<Label>("venue-capacity").text = venue.capacity;
+            element.Q<Label>("venue-cost").text = venue.hallRental;
+            element.Q<Label>("venue-facilities").text = venue.facilities;
+            element.Q("venue-card").EnableInClassList("selected", selected);
+
+            Button button = element.Q<Button>("select-button");
+            button.userData = index;
+            button.text = selected ? "Selected" : "Select Venue";
+        };
+
+        venueList.Rebuild();
     }
 
-void ConnectListView()
-{
-    if (uiDocument == null)
+    void ConnectPlanControls()
     {
-        Debug.LogError("Assign the UI Document in Inspector!");
-        return;
+        foreach (PackageType type in EventPlan.AllPackages)
+        {
+            VisualElement card = PackageCard(type);
+            card.Q<Label>("package-name").text = type.ToString();
+            card.Q<Button>("package-button").clicked += () =>
+            {
+                plan.Toggle(type);
+                RefreshPlanning();
+            };
+        }
+
+        ConnectGuestButton("guests-minus-50", -50);
+        ConnectGuestButton("guests-minus-10", -10);
+        ConnectGuestButton("guests-plus-10", 10);
+        ConnectGuestButton("guests-plus-50", 50);
     }
 
-    ListView venueList =
-        uiDocument.rootVisualElement.Q<ListView>("venue-list");
-
-    if (venueList == null)
+    void ConnectGuestButton(string buttonName, int change)
     {
-        Debug.LogError("Could not find venue-list!");
-        return;
+        root.Q<Button>(buttonName).clicked += () =>
+        {
+            plan.SetGuests(plan.Guests + change);
+            RefreshPlanning();
+        };
     }
 
-    // Give the ListView all five venue records.
-    venueList.itemsSource = bindingData.Venues;
-
-    // Assign the correct venue information to each card.
-    venueList.bindItem = (element, index) =>
+    void RefreshPlanning()
     {
-        VenueCardData venue = bindingData.Venues[index];
+        bool hasVenue = plan.Venue != null;
 
-        element.Q<Label>("venue-name").text = venue.name;
-        element.Q<Label>("venue-capacity").text = venue.capacity;
-        element.Q<Label>("venue-cost").text = venue.hallRental;
-    };
+        venueList.RefreshItems();
 
-    venueList.Rebuild();
+        foreach (PackageType type in EventPlan.AllPackages)
+            RefreshPackageCard(type, hasVenue);
 
-    Debug.Log("All venue cards populated successfully!");
-}
+        root.Q("guest-controls").SetEnabled(hasVenue);
+        root.Q<Label>("guest-count").text = plan.Guests.ToString();
+        root.Q<Label>("guest-hint").text = hasVenue
+            ? "Need " + rules.minimumGuests + " or more. This venue holds " + plan.Venue.capacity + "."
+            : "Need " + rules.minimumGuests + " or more.";
+
+        RefreshBudgetBar();
+
+        root.Q<Button>("confirm-button").SetEnabled(plan.IsComplete);
+        root.Q<Label>("confirm-hint").text = !hasVenue
+            ? "Select a venue to begin."
+            : plan.IsComplete ? "Ready when you are." : "Add catering, decor and music to finish the plan.";
+    }
+
+    void RefreshPackageCard(PackageType type, bool hasVenue)
+    {
+        VisualElement card = PackageCard(type);
+        Label price = card.Q<Label>("package-price");
+        Label facilities = card.Q<Label>("package-facilities");
+        Button button = card.Q<Button>("package-button");
+        bool added = plan.Has(type);
+
+        card.Q("package-card").EnableInClassList("selected", added);
+        button.SetEnabled(hasVenue);
+        button.text = added ? "Remove" : "Add";
+
+        if (!hasVenue)
+        {
+            price.text = "Select a venue to see the price";
+            facilities.text = "";
+            return;
+        }
+
+        ServiceData service = plan.ServiceFor(type);
+
+        price.text = type == PackageType.Catering
+            ? Rupees(service.cost) + " x " + plan.Guests + " guests = " + Rupees(plan.CostOf(type))
+            : Rupees(service.cost);
+        facilities.text = Join(service.facilities);
+    }
+
+    void RefreshBudgetBar()
+    {
+        float total = plan.Total;
+        float left = rules.budget - total;
+        bool overBudget = !rules.IsWithinBudget(plan);
+
+        VisualElement fill = root.Q("budget-fill");
+        fill.style.width = Length.Percent(Mathf.Clamp01(total / rules.budget) * 100);
+        fill.EnableInClassList("over-budget", overBudget);
+
+        root.Q<Label>("budget-total").text =
+            "Total: " + Rupees(total) + " of " + Rupees(rules.budget);
+
+        Label leftLabel = root.Q<Label>("budget-left");
+        leftLabel.text = overBudget
+            ? Rupees(-left) + " over budget"
+            : Rupees(left) + " left";
+        leftLabel.EnableInClassList("bad-text", overBudget);
+    }
+
+    // ---------- Result screen ----------
+
+    void ShowResult()
+    {
+        bool win = rules.IsWin(plan);
+        bool withinBudget = rules.IsWithinBudget(plan);
+        bool enoughGuests = rules.HasEnoughGuests(plan);
+        float difference = Mathf.Abs(rules.budget - plan.Total);
+
+        Label title = root.Q<Label>("result-title");
+        title.text = win ? "YOU WIN" : "YOU LOSE";
+        title.EnableInClassList("good-text", win);
+        title.EnableInClassList("bad-text", !win);
+
+        root.Q<Label>("result-message").text = win
+            ? "Your mehfil at " + plan.Venue.name + " is ready to celebrate!"
+            : "This plan for " + plan.Venue.name + " won't work.";
+
+        SetResultLine("result-budget", withinBudget,
+            "Budget: spent " + Rupees(plan.Total) + " of " + Rupees(rules.budget) + ", "
+            + Rupees(difference) + (withinBudget ? " left" : " over"));
+
+        SetResultLine("result-guests", enoughGuests,
+            "Guests: invited " + plan.Guests + ", needed at least " + rules.minimumGuests);
+    }
+
+    void SetResultLine(string labelName, bool passed, string text)
+    {
+        Label label = root.Q<Label>(labelName);
+        label.text = (passed ? "PASSED   " : "FAILED   ") + text;
+        label.EnableInClassList("good-text", passed);
+        label.EnableInClassList("bad-text", !passed);
+    }
+
+    // ---------- Helpers ----------
+
+    VisualElement PackageCard(PackageType type) => root.Q(type.ToString().ToLowerInvariant() + "-card");
+
+    static string Rupees(float amount) => "Rs. " + amount.ToString("N0", CultureInfo.InvariantCulture);
+
+    static string Join(string[] items) => items == null ? "" : string.Join(", ", items);
 }

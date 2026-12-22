@@ -18,4 +18,7 @@ public class VenueCardData
 
     [CreateProperty]
     public string hallRental { get; set; }
+
+    [CreateProperty]
+    public string facilities { get; set; }
 }
