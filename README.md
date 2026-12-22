@@ -8,6 +8,41 @@ plan within a specified budget
 view planning results and scores
 save and reload the players best wedding plans
 
+## How to play
+
+1. Open the project in Unity 6000.4.1f1, open `Assets/Scenes/VenueSelection.unity` and press Play.
+2. Press **Start Planning**.
+3. Select a venue, add catering, decor and music, and set the number of guests. The total and the budget bar update with every change.
+4. Press **Confirm Plan** to see the result, then **Restart** to try again.
+
+## States
+
+A state machine (`Assets/Scripts/PlanningStateMachine.cs`) controls which screen is showing.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Menu
+    Menu --> Planning: Start Planning
+    Planning --> Result: Confirm Plan
+    Result --> Restart: Restart
+    Restart --> Planning: Plan Again
+    Restart --> Menu: Main Menu
+```
+
+The reasons behind the design are in [Docs/planning-loop.md](Docs/planning-loop.md).
+
+## Rules
+
+- **Win:** the total is Rs. 1,200,000 or less, and there are at least 250 guests.
+- **Lose:** the total is over the budget, there are fewer than 250 guests, or both.
+- Total = hall rental + catering price x guests + decor + music.
+- Guests can't go above the capacity of the venue.
+- A plan needs a venue and all three packages before it can be confirmed.
+
+To change the budget or the guest target, select the VenueManager object in the scene and edit **Rules** in the Inspector.
+
+## Venue data
+
 To generate 5 samples venues data and save in venues.json:
 python Scripts/add_venue.py
 
@@ -16,4 +51,12 @@ Sample venue data generated successfully!
 Number of venues: 5
 Saved to: venues.json
 
-![Venue Planner Screenshot](https://raw.githubusercontent.com/MuznaRizwan/MehfilEventPlanner/49c1d62a78e2889065f5581ae245b6a655803102/Screenshots/MehfilPlannerScreenshot.png)
+## Screenshots
+
+![Planning screen](Screenshots/planning.png)
+![Win screen](Screenshots/win.png)
+![Lose screen](Screenshots/lose.png)
+
+## Recording
+
+Link to be added.

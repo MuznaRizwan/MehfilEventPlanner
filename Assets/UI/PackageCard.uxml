@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="package-card" class="card row">
+        <ui:VisualElement class="card-text">
+            <ui:Label text="Package" name="package-name"/>
+            <ui:Label text="Price" name="package-price"/>
+            <ui:Label text="Facilities" name="package-facilities"/>
+        </ui:VisualElement>
+        <ui:Button text="Add" name="package-button" class="small-button"/>
+    </ui:VisualElement>
+</ui:UXML>

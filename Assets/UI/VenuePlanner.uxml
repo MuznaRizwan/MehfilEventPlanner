@@ -1,12 +1,74 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/VenuePlanner.uss?fileID=7433441132597879392&amp;guid=eda4f0934e85f9240bfab6e57e949777&amp;type=3#VenuePlanner"/>
+    <ui:Template name="PackageCard" src="PackageCard.uxml"/>
     <ui:VisualElement name="main-container" style="flex-grow: 1;">
-    <ui:VisualElement name="header">
-        <ui:Label text="MEHFIL EVENT PLANNER" name="title"/>
-        <ui:Label text="Plan your perfect wedding" name="subtitle"/>
-    </ui:VisualElement>
-        <ui:Label text="CHOOSE YOUR VENUE" name="section-heading"/>
-        <ui:Label text="Explore our available wedding venues and find the perfect place for your special day." name="section-description"/>
-        <ui:ListView name="venue-list" fixed-item-height="150" item-template="project://database/Assets/UI/VenueCard.uxml?fileID=9197481963319205126&amp;guid=2eece81503c222640af29b9569927a21&amp;type=3#VenueCard" binding-source-selection-mode="AutoAssign" selection-type="None"/>
+        <ui:VisualElement name="header">
+            <ui:Label text="MEHFIL EVENT PLANNER" name="title"/>
+            <ui:Label text="Plan your perfect wedding" name="subtitle"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="menu-screen" class="centre-screen">
+            <ui:Label text="CAN YOU PLAN THE PERFECT MEHFIL?" class="screen-title"/>
+            <ui:Label text="Pick a venue, add catering, decor and music, and invite enough guests without going over budget." class="screen-text"/>
+            <ui:Label name="menu-goal" class="goal"/>
+            <ui:Button text="Start Planning" name="start-button" class="big-button"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="planning-screen" style="display: none;">
+            <ui:VisualElement name="budget-panel">
+                <ui:VisualElement class="row">
+                    <ui:Label text="Total" name="budget-total"/>
+                    <ui:Label text="Left" name="budget-left"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="budget-bar">
+                    <ui:VisualElement name="budget-fill"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="columns">
+                <ui:VisualElement class="column">
+                    <ui:Label text="CHOOSE YOUR VENUE" class="section-heading"/>
+                    <ui:ListView name="venue-list" fixed-item-height="120" item-template="project://database/Assets/UI/VenueCard.uxml?fileID=9197481963319205126&amp;guid=2eece81503c222640af29b9569927a21&amp;type=3#VenueCard" binding-source-selection-mode="AutoAssign" selection-type="None"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="column">
+                    <ui:Label text="ADD YOUR PACKAGES" class="section-heading"/>
+                    <ui:Instance template="PackageCard" name="catering-card"/>
+                    <ui:Instance template="PackageCard" name="decor-card"/>
+                    <ui:Instance template="PackageCard" name="music-card"/>
+                    <ui:VisualElement class="card row">
+                        <ui:VisualElement class="card-text">
+                            <ui:Label text="Guests" name="guest-heading"/>
+                            <ui:Label name="guest-hint"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="guest-controls">
+                            <ui:Button text="-50" name="guests-minus-50" class="guest-button"/>
+                            <ui:Button text="-10" name="guests-minus-10" class="guest-button"/>
+                            <ui:Label text="100" name="guest-count"/>
+                            <ui:Button text="+10" name="guests-plus-10" class="guest-button"/>
+                            <ui:Button text="+50" name="guests-plus-50" class="guest-button"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label name="confirm-hint"/>
+                        <ui:Button text="Confirm Plan" name="confirm-button" class="big-button"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="result-screen" class="centre-screen" style="display: none;">
+            <ui:Label name="result-title"/>
+            <ui:Label name="result-message" class="screen-text"/>
+            <ui:Label name="result-budget" class="result-line"/>
+            <ui:Label name="result-guests" class="result-line"/>
+            <ui:Button text="Restart" name="restart-button" class="big-button"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="restart-screen" class="centre-screen" style="display: none;">
+            <ui:Label text="READY FOR A FRESH START?" class="screen-title"/>
+            <ui:Label text="Your last plan has been cleared. The goal is the same." class="screen-text"/>
+            <ui:Label name="restart-goal" class="goal"/>
+            <ui:Button text="Plan Again" name="plan-again-button" class="big-button"/>
+            <ui:Button text="Main Menu" name="menu-button" class="small-button"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

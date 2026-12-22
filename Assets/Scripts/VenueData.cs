@@ -6,6 +6,9 @@ public class VenueData
     public string name;
     public int capacity;
     public PackageData[] packages;
+
+    // The game uses the first package of each venue.
+    public PackageData MainPackage => packages[0];
 }
 
 [Serializable]

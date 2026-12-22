@@ -7,11 +7,17 @@
 
     <ui:VisualElement name="venue-card">
 
-        <ui:Label text="Venue Name" name="venue-name"/>
+        <ui:VisualElement name="venue-details">
 
-        <ui:Label text="Guest Capacity" name="venue-capacity"/>
+            <ui:Label text="Venue Name" name="venue-name"/>
 
-        <ui:Label text="Hall Rental" name="venue-cost"/>
+            <ui:Label text="Guest Capacity" name="venue-capacity"/>
+
+            <ui:Label text="Hall Rental" name="venue-cost"/>
+
+            <ui:Label text="Facilities" name="venue-facilities"/>
+
+        </ui:VisualElement>
 
         <ui:Button text="Select Venue" name="select-button"/>
 

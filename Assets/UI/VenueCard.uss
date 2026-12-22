@@ -1,33 +1,59 @@
 #venue-card {
+    flex-direction: row;
+    align-items: center;
     background-color: rgb(255, 255, 255);
-    padding: 18px;
-    margin: 8px;
+    padding: 10px 14px;
+    margin: 5px 8px 5px 0;
     border-radius: 12px;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
     border-left-width: 5px;
     border-left-color: rgb(150, 95, 103);
-    min-height: 140px;
+    height: 110px;
+}
+
+#venue-card.selected {
+    background-color: rgb(252, 240, 240);
+    border-color: rgb(126, 75, 83);
+}
+
+#venue-details {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+#venue-details Label {
+    margin: 0;
+    padding: 0 0 4px 0;
 }
 
 #venue-name {
-    font-size: 20px;
+    font-size: 18px;
     -unity-font-style: bold;
     color: rgb(91, 48, 55);
-    margin-bottom: 10px;
 }
 
 #venue-capacity,
-#venue-cost {
-    font-size: 14px;
+#venue-cost,
+#venue-facilities {
+    font-size: 13px;
     color: rgb(100, 90, 85);
-    margin-bottom: 7px;
+}
+
+#venue-facilities {
+    white-space: normal;
 }
 
 #select-button {
     background-color: rgb(126, 75, 83);
     color: white;
+    border-width: 0;
     border-radius: 6px;
-    margin-top: 8px;
     height: 34px;
-    width: 145px;
-    align-self: flex-start;
+    width: 115px;
+    flex-shrink: 0;
+}
+
+#select-button:hover {
+    background-color: rgb(91, 48, 55);
 }

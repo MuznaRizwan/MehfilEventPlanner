@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/VenueSelection.unity
+    guid: a7e067adb8881bd4d830fb6389213cff
   m_configObjects: {}
