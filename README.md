@@ -59,4 +59,4 @@ Saved to: venues.json
 
 ## Recording
 
-Link to be added.
+[Watch the gameplay recording](Docs/gameplay.mp4) (52 seconds). It shows a win, a loss for going over budget and a loss for too few guests, with a restart after each.
