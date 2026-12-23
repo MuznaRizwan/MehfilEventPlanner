@@ -48,13 +48,21 @@ To change the budget or the guest target, select the VenueManager object in the 
 
 ## Venue data
 
-To generate 5 samples venues data and save in venues.json:
-python Scripts/add_venue.py
+To generate sample data for five venues, run this from the project folder:
 
-The script will add 5 sample venues and respond like:
+```bash
+python Scripts/add_venue.py
+```
+
+The script saves the venues to `Data/venues.json`, replacing the file if it already exists, and prints:
+
+```text
 Sample venue data generated successfully!
 Number of venues: 5
-Saved to: venues.json
+Saved to: <project folder>/Data/venues.json
+```
+
+The game reads its venues from `Assets/Resources/venues.json`, so running the script doesn't change the game. To change a venue or a price in the game, edit that file.
 
 ## Screenshots
 
