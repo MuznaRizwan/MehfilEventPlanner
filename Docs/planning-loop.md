@@ -24,6 +24,7 @@ stateDiagram-v2
 - **State machine:** `PlanningStateMachine` lists the allowed moves in one place, so the game can't jump from the menu to a result, for example. Each state shows one screen.
 - **One scene:** all four screens are in `VenuePlanner.uxml`. The screens share the same plan, so nothing has to be passed between scenes.
 - **Plan and rules apart from the UI:** `EventPlan` adds up the cost and `PlanningRules` decides win or lose. The screens only display the answer.
+- **Rule numbers set in the Inspector:** the budget and guest target are fields on `VenueManager`, which passes them to `PlanningRules` when the game starts. There is one place to edit them, and the rules can't be built without them.
 - **Packages:** Confirm Plan stays disabled until there is a venue plus catering, decor and music. Otherwise an empty hall with 250 guests would win.
 - **Budget of Rs. 1,200,000 and 250 guests:** these make the venue choice matter. With all packages and exactly 250 guests:
 

@@ -7,12 +7,16 @@ using UnityEngine.UIElements;
 public class VenueManager : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
-    [SerializeField] private PlanningRules rules = new PlanningRules();
+
+    [Header("Rules")]
+    [SerializeField, Min(1)] private int budget = 1200000;
+    [SerializeField, Min(1)] private int minimumGuests = 250;
 
     private readonly PlanningStateMachine stateMachine = new PlanningStateMachine();
     private readonly Dictionary<PlanningState, VisualElement> screens =
         new Dictionary<PlanningState, VisualElement>();
 
+    private PlanningRules rules;
     private EventPlan plan = new EventPlan();
     private List<VenueData> venues;
     private VenueBindingData bindingData;
@@ -37,6 +41,7 @@ public class VenueManager : MonoBehaviour
             return;
         }
 
+        rules = new PlanningRules(budget, minimumGuests);
         venues = VenueLoader.Load();
 
         ConnectScreens();
@@ -62,8 +67,8 @@ public class VenueManager : MonoBehaviour
         root.Q<Button>("plan-again-button").clicked += () => stateMachine.TryGoTo(PlanningState.Planning);
         root.Q<Button>("menu-button").clicked += () => stateMachine.TryGoTo(PlanningState.Menu);
 
-        string goal = "Budget: " + Rupees(rules.budget)
-            + "     Guests needed: at least " + rules.minimumGuests;
+        string goal = "Budget: " + Rupees(rules.Budget)
+            + "     Guests needed: at least " + rules.MinimumGuests;
         root.Q<Label>("menu-goal").text = goal;
         root.Q<Label>("restart-goal").text = goal;
     }
@@ -175,8 +180,8 @@ public class VenueManager : MonoBehaviour
         root.Q("guest-controls").SetEnabled(hasVenue);
         root.Q<Label>("guest-count").text = plan.Guests.ToString();
         root.Q<Label>("guest-hint").text = hasVenue
-            ? "Need " + rules.minimumGuests + " or more. This venue holds " + plan.Venue.capacity + "."
-            : "Need " + rules.minimumGuests + " or more.";
+            ? "Need " + rules.MinimumGuests + " or more. This venue holds " + plan.Venue.capacity + "."
+            : "Need " + rules.MinimumGuests + " or more.";
 
         RefreshBudgetBar();
 
@@ -216,15 +221,15 @@ public class VenueManager : MonoBehaviour
     void RefreshBudgetBar()
     {
         float total = plan.Total;
-        float left = rules.budget - total;
+        float left = rules.Budget - total;
         bool overBudget = !rules.IsWithinBudget(plan);
 
         VisualElement fill = root.Q("budget-fill");
-        fill.style.width = Length.Percent(Mathf.Clamp01(total / rules.budget) * 100);
+        fill.style.width = Length.Percent(Mathf.Clamp01(total / rules.Budget) * 100);
         fill.EnableInClassList("over-budget", overBudget);
 
         root.Q<Label>("budget-total").text =
-            "Total: " + Rupees(total) + " of " + Rupees(rules.budget);
+            "Total: " + Rupees(total) + " of " + Rupees(rules.Budget);
 
         Label leftLabel = root.Q<Label>("budget-left");
         leftLabel.text = overBudget
@@ -240,7 +245,7 @@ public class VenueManager : MonoBehaviour
         bool win = rules.IsWin(plan);
         bool withinBudget = rules.IsWithinBudget(plan);
         bool enoughGuests = rules.HasEnoughGuests(plan);
-        float difference = Mathf.Abs(rules.budget - plan.Total);
+        float difference = Mathf.Abs(rules.Budget - plan.Total);
 
         Label title = root.Q<Label>("result-title");
         title.text = win ? "YOU WIN" : "YOU LOSE";
@@ -252,11 +257,11 @@ public class VenueManager : MonoBehaviour
             : "This plan for " + plan.Venue.name + " won't work.";
 
         SetResultLine("result-budget", withinBudget,
-            "Budget: spent " + Rupees(plan.Total) + " of " + Rupees(rules.budget) + ", "
+            "Budget: spent " + Rupees(plan.Total) + " of " + Rupees(rules.Budget) + ", "
             + Rupees(difference) + (withinBudget ? " left" : " over"));
 
         SetResultLine("result-guests", enoughGuests,
-            "Guests: invited " + plan.Guests + ", needed at least " + rules.minimumGuests);
+            "Guests: invited " + plan.Guests + ", needed at least " + rules.MinimumGuests);
     }
 
     void SetResultLine(string labelName, bool passed, string text)

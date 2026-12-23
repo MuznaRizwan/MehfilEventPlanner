@@ -39,7 +39,7 @@ The reasons behind the design are in [Docs/planning-loop.md](Docs/planning-loop.
 - Guests can't go above the capacity of the venue.
 - A plan needs a venue and all three packages before it can be confirmed.
 
-To change the budget or the guest target, select the VenueManager object in the scene and edit **Rules** in the Inspector.
+To change the budget or the guest target, select the VenueManager object in the scene and edit **Budget** and **Minimum Guests** under **Rules** in the Inspector, then press Play.
 
 ## Venue data
 

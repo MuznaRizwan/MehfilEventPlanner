@@ -1,16 +1,18 @@
-using System;
-using UnityEngine;
-
-// The win and lose rules. Change the numbers on the VenueManager object in the Inspector.
-[Serializable]
+// The win and lose rules. VenueManager passes in the numbers when it builds the rules.
 public class PlanningRules
 {
-    [Min(1)] public int budget = 1200000;
-    [Min(1)] public int minimumGuests = 250;
+    public int Budget { get; }
+    public int MinimumGuests { get; }
 
-    public bool IsWithinBudget(EventPlan plan) => plan.Total <= budget;
+    public PlanningRules(int budget, int minimumGuests)
+    {
+        Budget = budget;
+        MinimumGuests = minimumGuests;
+    }
 
-    public bool HasEnoughGuests(EventPlan plan) => plan.Guests >= minimumGuests;
+    public bool IsWithinBudget(EventPlan plan) => plan.Total <= Budget;
+
+    public bool HasEnoughGuests(EventPlan plan) => plan.Guests >= MinimumGuests;
 
     public bool IsWin(EventPlan plan) => IsWithinBudget(plan) && HasEnoughGuests(plan);
 }
