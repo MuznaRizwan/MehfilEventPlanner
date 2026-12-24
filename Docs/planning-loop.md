@@ -5,7 +5,7 @@
 ```mermaid
 stateDiagram-v2
     [*] --> Menu
-    Menu --> Planning: Start Planning
+    Menu --> Planning: Start Planning / Load Best Plan
     Planning --> Result: Confirm Plan
     Result --> Restart: Restart
     Restart --> Planning: Plan Again
@@ -14,9 +14,9 @@ stateDiagram-v2
 
 | State | What the player sees | What happens on entry |
 | --- | --- | --- |
-| Menu | The goal and a Start Planning button | Nothing |
+| Menu | The goal, the best plan and score, Start Planning and Load Best Plan | The best plan is shown, if there is one |
 | Planning | Venue cards, package cards, guest buttons and the budget bar | The screen is refreshed from the current plan |
-| Result | YOU WIN or YOU LOSE, with a line for each rule | The rules judge the plan |
+| Result | YOU WIN or YOU LOSE, with a line for each rule and the score | The rules judge and score the plan, and a new best is saved |
 | Restart | Plan Again or Main Menu | The old plan is cleared |
 
 ## What was done and why
@@ -26,6 +26,8 @@ stateDiagram-v2
 - **Plan and rules apart from the UI:** `EventPlan` adds up the cost and `PlanningRules` decides win or lose. The screens only display the answer.
 - **Rule numbers set in the Inspector:** the budget and guest target are fields on `VenueManager`, which passes them to `PlanningRules` when the game starts. There is one place to edit them, and the rules can't be built without them.
 - **Packages:** Confirm Plan stays disabled until there is a venue plus catering, decor and music. Otherwise an empty hall with 250 guests would win.
+- **Score:** guests count for more than money left, so the best plan is not simply the cheapest one. Pearl Garden filled to 300 guests scores 3,212, but Royal Pearl with 330 guests scores 3,302.
+- **Save file:** only the best winning plan is kept, in `best-plan.json`. In a browser, `SaveFiles.jslib` copies the file to the browser's storage straight away, otherwise a reload would lose it.
 - **Budget of Rs. 1,200,000 and 250 guests:** these make the venue choice matter. With all packages and exactly 250 guests:
 
 | Venue | Holds | Cost at 250 guests | Can it win? |
