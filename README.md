@@ -63,11 +63,12 @@ To change the budget or the guest target, select the VenueManager object in the 
 
 ## Saving
 
-When a winning plan beats the best score, the game writes the venue, guests, total and score to `best-plan.json`. It reads the file when it starts.
+When a winning plan beats the best score, the web version saves the venue, guests, total and score in IndexedDB, the browser's own storage. It loads them again when the game starts.
 
-- In the browser, the file is kept in that browser's storage. Another browser or device has its own best plan, and clearing the site data removes it.
-- In Unity, the file is in the project's `Application.persistentDataPath` folder.
-- If the file is damaged, or the prices or rules have changed so the plan no longer earns that score, the game ignores it and starts without a best plan.
+- A browser game can't write to the computer's disk. The code writes `best-plan.json` to Unity's in-memory file system, then `Assets/Plugins/WebGL/SaveFiles.jslib` copies it to IndexedDB so it is still there after a reload.
+- Another browser or device has its own best plan, and clearing the site data removes it.
+- In the Unity Editor there is no IndexedDB, so `best-plan.json` is a normal file in the `Application.persistentDataPath` folder.
+- If the save is damaged, or the prices or rules have changed so the plan no longer earns that score, the game ignores it and starts without a best plan.
 
 The code is in `Assets/Scripts/BestPlanStore.cs`.
 
