@@ -18,6 +18,7 @@ public class VenueManager : MonoBehaviour
 
     private PlanningRules rules;
     private EventPlan plan = new EventPlan();
+    private SavedPlan best;
     private List<VenueData> venues;
     private VenueBindingData bindingData;
 
@@ -43,6 +44,7 @@ public class VenueManager : MonoBehaviour
 
         rules = new PlanningRules(budget, minimumGuests);
         venues = VenueLoader.Load();
+        best = BestPlanStore.Load(venues, rules);
 
         ConnectScreens();
         ConnectVenueList();
@@ -62,6 +64,7 @@ public class VenueManager : MonoBehaviour
         screens[PlanningState.Restart] = root.Q("restart-screen");
 
         root.Q<Button>("start-button").clicked += () => stateMachine.TryGoTo(PlanningState.Planning);
+        root.Q<Button>("load-best-button").clicked += LoadBestPlan;
         root.Q<Button>("confirm-button").clicked += () => stateMachine.TryGoTo(PlanningState.Result);
         root.Q<Button>("restart-button").clicked += () => stateMachine.TryGoTo(PlanningState.Restart);
         root.Q<Button>("plan-again-button").clicked += () => stateMachine.TryGoTo(PlanningState.Planning);
@@ -81,12 +84,34 @@ public class VenueManager : MonoBehaviour
                 screen.Key == state ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        if (state == PlanningState.Planning)
+        if (state == PlanningState.Menu)
+            RefreshMenu();
+        else if (state == PlanningState.Planning)
             RefreshPlanning();
         else if (state == PlanningState.Result)
             ShowResult();
         else if (state == PlanningState.Restart)
             plan = new EventPlan();
+    }
+
+    // ---------- Menu screen ----------
+
+    void RefreshMenu()
+    {
+        bool hasBest = best != null;
+
+        root.Q<Label>("menu-best").text = hasBest
+            ? "Best score: " + Number(best.score) + "     " + best.venue + ", "
+                + best.guests + " guests, " + Rupees(best.total)
+            : "No best plan yet. Win once to save one.";
+        root.Q<Button>("load-best-button").style.display =
+            hasBest ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+
+    void LoadBestPlan()
+    {
+        plan = best.ToPlan(venues);
+        stateMachine.TryGoTo(PlanningState.Planning);
     }
 
     // ---------- Planning screen ----------
@@ -262,6 +287,26 @@ public class VenueManager : MonoBehaviour
 
         SetResultLine("result-guests", enoughGuests,
             "Guests: invited " + plan.Guests + ", needed at least " + rules.MinimumGuests);
+
+        ShowScore(win);
+    }
+
+    void ShowScore(bool win)
+    {
+        int score = rules.Score(plan);
+        bool newBest = win && (best == null || score > best.score);
+
+        if (newBest)
+            best = BestPlanStore.Save(plan, score);
+
+        string text = "Score: " + Number(score);
+
+        if (newBest)
+            text += "     New best! Your plan is saved.";
+        else if (best != null)
+            text += "     Best: " + Number(best.score);
+
+        root.Q<Label>("result-score").text = text;
     }
 
     void SetResultLine(string labelName, bool passed, string text)
@@ -276,7 +321,9 @@ public class VenueManager : MonoBehaviour
 
     VisualElement PackageCard(PackageType type) => root.Q(type.ToString().ToLowerInvariant() + "-card");
 
-    static string Rupees(float amount) => "Rs. " + amount.ToString("N0", CultureInfo.InvariantCulture);
+    static string Number(float amount) => amount.ToString("N0", CultureInfo.InvariantCulture);
+
+    static string Rupees(float amount) => "Rs. " + Number(amount);
 
     static string Join(string[] items) => items == null ? "" : string.Join(", ", items);
 }

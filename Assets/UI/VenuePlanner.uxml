@@ -11,7 +11,9 @@
             <ui:Label text="CAN YOU PLAN THE PERFECT MEHFIL?" class="screen-title"/>
             <ui:Label text="Pick a venue, add catering, decor and music, and invite enough guests without going over budget." class="screen-text"/>
             <ui:Label name="menu-goal" class="goal"/>
+            <ui:Label name="menu-best" class="screen-text"/>
             <ui:Button text="Start Planning" name="start-button" class="big-button"/>
+            <ui:Button text="Load Best Plan" name="load-best-button" class="small-button"/>
         </ui:VisualElement>
 
         <ui:VisualElement name="planning-screen" style="display: none;">
@@ -60,12 +62,13 @@
             <ui:Label name="result-message" class="screen-text"/>
             <ui:Label name="result-budget" class="result-line"/>
             <ui:Label name="result-guests" class="result-line"/>
+            <ui:Label name="result-score"/>
             <ui:Button text="Restart" name="restart-button" class="big-button"/>
         </ui:VisualElement>
 
         <ui:VisualElement name="restart-screen" class="centre-screen" style="display: none;">
             <ui:Label text="READY FOR A FRESH START?" class="screen-title"/>
-            <ui:Label text="Your last plan has been cleared. The goal is the same." class="screen-text"/>
+            <ui:Label text="Your last plan has been cleared. Your best plan is kept. The goal is the same." class="screen-text"/>
             <ui:Label name="restart-goal" class="goal"/>
             <ui:Button text="Plan Again" name="plan-again-button" class="big-button"/>
             <ui:Button text="Main Menu" name="menu-button" class="small-button"/>
