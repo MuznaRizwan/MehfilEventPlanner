@@ -27,7 +27,7 @@ stateDiagram-v2
 - **Rule numbers set in the Inspector:** the budget and guest target are fields on `VenueManager`, which passes them to `PlanningRules` when the game starts. There is one place to edit them, and the rules can't be built without them.
 - **Packages:** Confirm Plan stays disabled until there is a venue plus catering, decor and music. Otherwise an empty hall with 250 guests would win.
 - **Score:** guests count for more than money left, so the best plan is not simply the cheapest one. Pearl Garden filled to 300 guests scores 3,212, but Royal Pearl with 330 guests scores 3,302.
-- **Save file:** only the best winning plan is kept, in `best-plan.json`. In a browser, `SaveFiles.jslib` copies the file to the browser's storage straight away, otherwise a reload would lose it.
+- **Save file:** only the best winning plan is kept. The web version keeps it in IndexedDB: `best-plan.json` is written in memory, and `SaveFiles.jslib` copies it to IndexedDB straight away, otherwise a reload would lose it.
 - **Budget of Rs. 1,200,000 and 250 guests:** these make the venue choice matter. With all packages and exactly 250 guests:
 
 | Venue | Holds | Cost at 250 guests | Can it win? |
