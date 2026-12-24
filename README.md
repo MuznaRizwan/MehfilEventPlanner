@@ -11,7 +11,7 @@ Core gameplay:
 
 **Play it in the browser:** https://muznarizwan.github.io/MehfilEventPlanner/
 
-**Watch the demo:** [Docs/demo.mp4](Docs/demo.mp4) (1 minute)
+**Watch the demo:** [Docs/demo.mp4](Docs/demo.mp4) (2 min 9 s)
 
 All venues, prices and facilities in the game are generated sample data. They are not real businesses or real quotes.
 
@@ -104,6 +104,6 @@ The game reads its venues from `Assets/Resources/venues.json`, so running the sc
 
 ## Recording
 
-[Watch the demo](Docs/demo.mp4) (1 minute). It shows the web build running in Chrome: a loss, a restart, a win, the best score still there after a page reload, and a better plan. The clicks are scripted so the steps match the walkthrough above, and the page loading time is cut out.
+[Watch the demo](Docs/demo.mp4) (2 min 9 s). It shows the web build running in Chrome: a loss, a restart, a win, the best score still there after a page reload, and a better plan. The clicks are scripted so the steps match the walkthrough above.
 
 The earlier [planning loop recording](Docs/gameplay.mp4) (52 seconds) shows each way to lose.
