@@ -11,6 +11,8 @@ Core gameplay:
 
 **Play it in the browser:** https://muznarizwan.github.io/MehfilEventPlanner/
 
+**Where things are:** the built game is on the [`gh-pages` branch](https://github.com/MuznaRizwan/MehfilEventPlanner/tree/gh-pages), and this `main` branch holds the Unity source.
+
 **Watch the demo:** [Docs/demo.mp4](Docs/demo.mp4) (2 min 9 s)
 
 All venues, prices and facilities in the game are generated sample data. They are not real businesses or real quotes.
